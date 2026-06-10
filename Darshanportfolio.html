@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Darshan Bidgar | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0a06;
+      --bg2: #160f08;
+      --border: #3a1f0d;
+      --border-faint: #1e1108;
+      --text: #e2c9b0;
+      --text-muted: #9a7560;
+      --text-dim: #7a5c42;
+      --text-bright: #fef3ec;
+      --orange: #f97316;
+      --orange-soft: #fb923c;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --comment: #5c3d25;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+    .topbar-title { margin-left: 16px; font-size: 13px; color: var(--text-dim); }
+    .topbar-title span { color: var(--orange); }
+    .nav-links { margin-left: auto; display: flex; gap: 20px; list-style: none; }
+    .nav-links a { font-size: 12px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--orange); }
+
+    /* HERO */
+    .hero { padding: 72px 32px 52px; border-bottom: 1px solid var(--border-faint); }
+    .prompt-line { font-size: 13px; color: var(--orange); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 700; color: var(--text-bright); line-height: 1.2; margin-bottom: 14px; }
+    .hero h1 .accent { color: var(--orange-soft); }
+    .hero-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; max-width: 580px; line-height: 1.9; }
+    .status-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+    .badge { font-size: 11px; padding: 5px 14px; border-radius: 20px; border: 1px solid; }
+    .badge-orange { color: var(--orange); border-color: var(--orange); background: rgba(249,115,22,0.08); }
+    .badge-red    { color: var(--red);    border-color: var(--red);    background: rgba(239,68,68,0.08); }
+    .badge-amber  { color: var(--amber);  border-color: var(--amber);  background: rgba(245,158,11,0.08); }
+
+    /* SECTION */
+    .section { padding: 52px 32px 0; }
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .section-label { font-size: 11px; color: var(--orange); text-transform: uppercase; letter-spacing: 1.5px; white-space: nowrap; }
+    .section-line { flex: 1; height: 1px; background: var(--border-faint); }
+
+    /* INTRO */
+    .intro-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 28px 32px;
+      max-width: 740px;
+    }
+    .intro-tag { font-size: 10px; color: var(--orange); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+    .intro-text { font-size: 13px; line-height: 2; color: var(--text-muted); }
+    .intro-text .hi { color: var(--text-bright); font-weight: 700; font-size: 15px; }
+    .intro-text .hl { color: var(--orange-soft); }
+
+    /* ABOUT */
+    .about-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px;
+      font-size: 13px;
+      line-height: 2;
+      color: var(--text);
+      max-width: 700px;
+    }
+    .c  { color: var(--comment); }
+    .k  { color: var(--red); }
+    .v  { color: var(--orange-soft); }
+    .s  { color: #fcd34d; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .skill-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 18px; transition: border-color 0.25s; }
+    .skill-card:hover { border-color: var(--orange); }
+    .skill-cat { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 11px; padding: 4px 9px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text); }
+
+    /* LEARNING */
+    .learning-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .learn-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 18px; position: relative; overflow: hidden; }
+    .learn-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--orange), var(--red)); }
+    .learn-title { font-size: 13px; font-weight: 500; color: var(--text-bright); margin-bottom: 5px; }
+    .learn-where { font-size: 11px; color: var(--text-dim); margin-bottom: 14px; }
+    .progress-bar { background: var(--bg); border-radius: 4px; height: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 4px; }
+    .progress-label { font-size: 10px; color: var(--text-dim); margin-top: 7px; }
+    .learn-modules { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .mod-pill { font-size: 10px; padding: 2px 8px; background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.22); border-radius: 4px; color: var(--orange-soft); }
+
+    /* RESUME */
+    .resume-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .resume-icon {
+      width: 58px; height: 58px;
+      background: rgba(249,115,22,0.08);
+      border: 1px solid rgba(249,115,22,0.22);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 28px;
+    }
+    .resume-info { flex: 1; min-width: 180px; }
+    .resume-name { font-size: 14px; font-weight: 500; color: var(--text-bright); margin-bottom: 5px; }
+    .resume-meta { font-size: 11px; color: var(--text-dim); }
+    .resume-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .resume-tag { font-size: 10px; padding: 2px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text-dim); }
+    .resume-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* BUTTONS */
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; padding: 9px 20px;
+      border-radius: 6px;
+      border: 1px solid var(--orange);
+      background: transparent; color: var(--orange);
+      cursor: pointer; text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--orange); color: var(--bg); }
+    .btn-red { border-color: var(--red); color: var(--red); }
+    .btn-red:hover { background: var(--red); color: var(--bg); }
+    .btn-ghost { border-color: var(--border); color: var(--text-dim); }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); background: transparent; }
+
+    /* CONTACT */
+    .contact-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+    .contact-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .contact-icon { font-size: 18px; color: var(--orange); width: 22px; text-align: center; padding-top: 1px; }
+    .contact-label { color: var(--text-dim); font-size: 10px; margin-bottom: 3px; }
+    .contact-val { color: var(--text); font-size: 12px; }
+    .contact-val a { color: var(--orange-soft); text-decoration: none; }
+    .contact-val a:hover { text-decoration: underline; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .cta-cmd { font-size: 12px; color: var(--text-dim); margin-bottom: 14px; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 52px;
+      padding: 20px 32px;
+      border-top: 1px solid var(--border-faint);
+      font-size: 11px;
+      color: #3d2510;
+      text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 16px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 11px; }
+      .hero, .section { padding-left: 16px; padding-right: 16px; }
+      .resume-block { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="dot dot-r"></div>
+    <div class="dot dot-y"></div>
+    <div class="dot dot-g"></div>
+    <span class="topbar-title">~/portfolio/<span>darshan_bidgar</span> — BBA Graduate</span>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#intro">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#learning">learning</a></li>
+        <li><a href="#resume">resume</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="prompt-line">darshan@pune:~$ ./intro.sh</div>
+    <h1>Darshan Bidgar<br><span class="accent">// BBA (CA) Graduate &middot; Data Science Learner</span></h1>
+    <p class="hero-sub">Bachelor of Business Administration (Computer Applications) graduate from JSPM University, Pune. Currently pursuing Data Science at Mind Script Tech. Seeking entry-level opportunities in Operations, Technical Sales &amp; Analytics.</p>
+    <div class="status-bar">
+      <span class="badge badge-orange">&#9679; open to work</span>
+      <span class="badge badge-amber">&#128205; Pune, Maharashtra</span>
+      <span class="badge badge-red">&#9889; fresher &middot; immediate joiner</span>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" id="intro">
+    <div class="section-header">
+      <span class="section-label">// intro.txt</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-tag">$ cat intro.txt</div>
+      <div class="intro-text">
+        <span class="hi">Hey, I'm Darshan &#128075;</span><br><br>
+        I am a <span class="hl">BBA (Computer Applications) graduate</span> from JSPM University, Pune, passionate about turning data into decisions and building efficient systems. Currently upskilling in <span class="hl">Data Science</span> at Mind Script Tech — I have covered Python and MySQL, and I am growing fast.<br><br>
+        My background spans <span class="hl">technical sales, operations management</span>, and data interpretation — making me a solid fit for roles that need both analytical thinking and strong communication. I'm a quick learner, a team player, and someone who shows up ready to contribute from day one.<br><br>
+        When I'm not studying or applying for jobs, you'll find me out <span class="hl">trekking</span> or hitting the gym. I believe in building discipline offline as much as online.
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-label">// about.json</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-card">
+      <span class="c">/** Result-driven fresher | shift flexible | Pune based */</span><br><br>
+      {<br>
+      &nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"Darshan Bidgar"</span>,<br>
+      &nbsp;&nbsp;<span class="k">"degree"</span>: <span class="s">"BBA (Computer Applications)"</span>,<br>
+      &nbsp;&nbsp;<span class="k">"university"</span>: <span class="s">"JSPM University, Pune"</span>,<br>
+      &nbsp;&nbsp;<span class="k">"graduation"</span>: <span class="v">2026</span>,<br>
+      &nbsp;&nbsp;<span class="k">"status"</span>: <span class="s">"Graduate"</span>,<br>
+      &nbsp;&nbsp;<span class="k">"target_roles"</span>: [<span class="s">"Operations"</span>, <span class="s">"Technical Sales"</span>, <span class="s">"Data Analyst"</span>, <span class="s">"Customer Service"</span>],<br>
+      &nbsp;&nbsp;<span class="k">"hobbies"</span>: [<span class="s">"Trekking"</span>, <span class="s">"Fitness"</span>, <span class="s">"Outdoor Adventures"</span>],<br>
+      &nbsp;&nbsp;<span class="k">"available"</span>: <span class="v">true</span>,<br>
+      &nbsp;&nbsp;<span class="k">"shift_flexible"</span>: <span class="v">true</span><br>
+      }
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <span class="section-label">// skills.map</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-cat">technical</div>
+        <div class="skill-items">
+          <span class="pill">Python</span>
+          <span class="pill">SQL</span>
+          <span class="pill">MySQL Workbench</span>
+          <span class="pill">PyCharm</span>
+          <span class="pill">MS Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">sales &amp; operations</div>
+        <div class="skill-items">
+          <span class="pill">Technical Sales</span>
+          <span class="pill">Ops Management</span>
+          <span class="pill">CRM Basics</span>
+          <span class="pill">Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">data</div>
+        <div class="skill-items">
+          <span class="pill">Data Analysis</span>
+          <span class="pill">DBMS</span>
+          <span class="pill">Data Interpretation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">soft skills</div>
+        <div class="skill-items">
+          <span class="pill">Communication</span>
+          <span class="pill">Teamwork</span>
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING -->
+  <section class="section" id="learning">
+    <div class="section-header">
+      <span class="section-label">// currently_learning[]</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="learning-grid">
+      <div class="learn-card">
+        <div class="learn-title">Data Science</div>
+        <div class="learn-where">Mind Script Tech, Pune</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:25%; background:#f97316;"></div></div>
+        <div class="progress-label">25% complete</div>
+        <div class="learn-modules">
+          <span class="mod-pill">&#10003; MySQL Workbench</span>
+          <span class="mod-pill">&#10003; Python (PyCharm)</span>
+          <span class="mod-pill">&#8594; next: pandas</span>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-title">Database Management</div>
+        <div class="learn-where">JSPM University</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:80%; background:#ef4444;"></div></div>
+        <div class="progress-label">80% — strong foundation</div>
+        <div class="learn-modules">
+          <span class="mod-pill">&#10003; SQL Queries</span>
+          <span class="mod-pill">&#10003; Schema Design</span>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-title">Data Interpretation</div>
+        <div class="learn-where">Placement prep</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:70%; background:#f59e0b;"></div></div>
+        <div class="progress-label">70% — actively practicing</div>
+        <div class="learn-modules">
+          <span class="mod-pill">&#10003; Aptitude</span>
+          <span class="mod-pill">&#10003; DI Sets</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="section" id="resume">
+    <div class="section-header">
+      <span class="section-label">// resume.docx</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="resume-block">
+      <div class="resume-icon">&#128196;</div>
+      <div class="resume-info">
+        <div class="resume-name">Darshan_Bidgar_Resume.docx</div>
+        <div class="resume-meta">Last updated &middot; June 2026 &middot; BBA Graduate &middot; Pune</div>
+        <div class="resume-tags">
+          <span class="resume-tag">BBA (CA) — 2026</span>
+          <span class="resume-tag">Data Science</span>
+          <span class="resume-tag">Operations</span>
+          <span class="resume-tag">Technical Sales</span>
+          <span class="resume-tag">Immediate Joiner</span>
+        </div>
+      </div>
+      <div class="resume-btns">
+        <a class="btn" href="Darshan_Bidgar_Resume.docx" download>&#8595; download resume</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-label">// contact.sh</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-block">
+      <div>
+        <div class="contact-row">
+          <div class="contact-icon">&#9993;</div>
+          <div>
+            <div class="contact-label">email</div>
+            <div class="contact-val"><a href="mailto:darshanbidgar48@gmail.com">darshanbidgar48@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">&#128222;</div>
+          <div>
+            <div class="contact-label">phone</div>
+            <div class="contact-val"><a href="tel:+917414973336">+91 74149 73336</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">&#128205;</div>
+          <div>
+            <div class="contact-label">location</div>
+            <div class="contact-val">Pune, Maharashtra</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">&#128188;</div>
+          <div>
+            <div class="contact-label">target roles</div>
+            <div class="contact-val">Operations &middot; Technical Sales &middot; Data Analyst &middot; Customer Service</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cta-cmd">$ ./reach_out.sh --fresher --pune</div>
+        <div class="cta-row">
+          <a class="btn" href="mailto:darshanbidgar48@gmail.com">&#9993; send email</a>
+          <a class="btn btn-red" href="tel:+917414973336">&#128222; call me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    darshan_bidgar &middot; pune &middot; 2026 &middot; sunset hacker edition 🔥
+  </footer>
+
+</body>
+</html>
